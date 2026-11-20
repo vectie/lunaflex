@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/x/crypto",
   "vectie/lunaflex/runtime/approved_fs",
   "vectie/lunaflex/tokenizer",

@@ -1,5 +1,4 @@
 import {
-  "moonbitlang/core/encoding/utf8",
   "vectie/lunaflex/internal/approved_fs_capability" @cap,
   "vectie/lunaflex/runtime/approved_fs_inheritance" @inheritance,
 }
@@ -9,6 +8,7 @@ supported_targets = "native"
 import {
   "moonbitlang/async",
   "moonbitlang/async/fs",
+  "moonbitlang/core/encoding/utf8",
 } for "wbtest"
 
 options(

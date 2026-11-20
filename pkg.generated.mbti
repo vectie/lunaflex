@@ -25,6 +25,9 @@ pub(all) enum CoreCapability {
   PrefixReuse
   AotExecution
 } derive(Eq, @debug.Debug)
+pub fn CoreCapability::equal(Self, Self) -> Bool
+pub fn CoreCapability::not_equal(Self, Self) -> Bool
+pub fn CoreCapability::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

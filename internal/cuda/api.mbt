@@ -48,7 +48,7 @@ fn decode_device_identity(buffer : FixedArray[Byte]) -> String raise CudaError {
   while length < buffer.length() && buffer[length] != b'\x00' {
     length += 1
   }
-  @utf8.decode(Bytes::from_array(buffer.view(end=length))) catch {
+  @utf8.decode(Bytes::from_array(buffer.exact_view(end=length))) catch {
     _ => raise InvalidOutput(DeviceInventory)
   }
 }
@@ -73,7 +73,7 @@ pub fn device_info(ordinal : Int32) -> RawDeviceInfo raise CudaError {
     compute_minor: numeric[2].to_int(),
     supports_bf16: numeric[3] != 0L,
     cublas_lt_available: numeric[4] != 0L,
-    name: @utf8.decode(Bytes::from_array(name.view(end=name_length))) catch {
+    name: @utf8.decode(Bytes::from_array(name.exact_view(end=name_length))) catch {
       _ => raise InvalidOutput(DeviceInventory)
     },
     uuid: decode_device_identity(uuid),

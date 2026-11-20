@@ -20,6 +20,9 @@ pub fn probe() -> ProbeResult
 pub(all) suberror DeviceCapabilityObservationError {
   InvalidDeviceCapabilityObservation(DeviceCapabilityObservationRule)
 } derive(Eq, @debug.Debug)
+pub fn DeviceCapabilityObservationError::equal(Self, Self) -> Bool
+pub fn DeviceCapabilityObservationError::not_equal(Self, Self) -> Bool
+pub fn DeviceCapabilityObservationError::to_repr(Self) -> @debug.Repr
 
 pub(all) suberror DeviceError {
   Unavailable(DeviceOperation)
@@ -32,10 +35,16 @@ pub(all) suberror DeviceError {
   Unsupported(DeviceOperation)
   InvalidOutput(DeviceOperation)
 } derive(Eq, @debug.Debug)
+pub fn DeviceError::equal(Self, Self) -> Bool
+pub fn DeviceError::not_equal(Self, Self) -> Bool
+pub fn DeviceError::to_repr(Self) -> @debug.Repr
 
 pub(all) suberror DeviceNumericCapabilityError {
   InvalidDeviceNumericCapability(DeviceNumericCapabilityRule)
 } derive(Eq, @debug.Debug)
+pub fn DeviceNumericCapabilityError::equal(Self, Self) -> Bool
+pub fn DeviceNumericCapabilityError::not_equal(Self, Self) -> Bool
+pub fn DeviceNumericCapabilityError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
 pub struct Allocation {
@@ -83,9 +92,12 @@ pub struct ContextDeviceIdentity {
   // private fields
 } derive(Eq, @debug.Debug)
 pub fn ContextDeviceIdentity::capability(Self) -> DeviceCapability
+pub fn ContextDeviceIdentity::equal(Self, Self) -> Bool
 pub fn ContextDeviceIdentity::name(Self) -> String
+pub fn ContextDeviceIdentity::not_equal(Self, Self) -> Bool
 pub fn ContextDeviceIdentity::ordinal(Self) -> Int
 pub fn ContextDeviceIdentity::pci(Self) -> String
+pub fn ContextDeviceIdentity::to_repr(Self) -> @debug.Repr
 pub fn ContextDeviceIdentity::total_memory_bytes(Self) -> Int64
 pub fn ContextDeviceIdentity::uuid(Self) -> String
 
@@ -104,15 +116,21 @@ pub struct DeviceCapability {
 } derive(Eq, @debug.Debug)
 pub fn DeviceCapability::compute_major(Self) -> Int
 pub fn DeviceCapability::compute_minor(Self) -> Int
+pub fn DeviceCapability::equal(Self, Self) -> Bool
 pub fn DeviceCapability::from_observed_facts(compute_major~ : Int, compute_minor~ : Int, total_memory_bytes~ : Int64, supports_bf16~ : Bool, supports_cublas_lt~ : Bool) -> Self raise DeviceCapabilityObservationError
+pub fn DeviceCapability::not_equal(Self, Self) -> Bool
 pub fn DeviceCapability::supports_bf16(Self) -> Bool
 pub fn DeviceCapability::supports_cublas_lt(Self) -> Bool
+pub fn DeviceCapability::to_repr(Self) -> @debug.Repr
 pub fn DeviceCapability::total_memory_bytes(Self) -> Int64
 
 pub(all) enum DeviceCapabilityObservationRule {
   InvalidComputeCapability
   InvalidTotalMemory
 } derive(Eq, @debug.Debug)
+pub fn DeviceCapabilityObservationRule::equal(Self, Self) -> Bool
+pub fn DeviceCapabilityObservationRule::not_equal(Self, Self) -> Bool
+pub fn DeviceCapabilityObservationRule::to_repr(Self) -> @debug.Repr
 
 pub struct DeviceInfo {
   ordinal : Int
@@ -122,9 +140,12 @@ pub struct DeviceInfo {
   capability : DeviceCapability
 } derive(Eq, @debug.Debug)
 pub fn DeviceInfo::capability(Self) -> DeviceCapability
+pub fn DeviceInfo::equal(Self, Self) -> Bool
 pub fn DeviceInfo::name(Self) -> String
+pub fn DeviceInfo::not_equal(Self, Self) -> Bool
 pub fn DeviceInfo::ordinal(Self) -> Int
 pub fn DeviceInfo::pci(Self) -> String
+pub fn DeviceInfo::to_repr(Self) -> @debug.Repr
 pub fn DeviceInfo::uuid(Self) -> String
 
 pub struct DeviceNumericCapability {
@@ -134,32 +155,49 @@ pub fn DeviceNumericCapability::canonical_bytes(Self) -> Bytes
 pub fn DeviceNumericCapability::compute_major(Self) -> Int
 pub fn DeviceNumericCapability::compute_minor(Self) -> Int
 pub fn DeviceNumericCapability::digest(Self) -> DeviceNumericCapabilityDigest
+pub fn DeviceNumericCapability::equal(Self, Self) -> Bool
 pub fn DeviceNumericCapability::feature(Self) -> DeviceNumericFeature
+pub fn DeviceNumericCapability::not_equal(Self, Self) -> Bool
 pub fn DeviceNumericCapability::supports_bf16(Self) -> Bool
 pub fn DeviceNumericCapability::supports_cublas_lt(Self) -> Bool
+pub fn DeviceNumericCapability::to_repr(Self) -> @debug.Repr
 pub fn DeviceNumericCapability::version(Self) -> DeviceNumericCapabilityVersion
 
 pub struct DeviceNumericCapabilityDigest {
   // private fields
 } derive(Eq, Hash, @debug.Debug)
 pub fn DeviceNumericCapabilityDigest::as_hex(Self) -> String
+pub fn DeviceNumericCapabilityDigest::equal(Self, Self) -> Bool
+pub fn DeviceNumericCapabilityDigest::hash(Self) -> Int
+pub fn DeviceNumericCapabilityDigest::hash_combine(Self, Hasher) -> Unit
+pub fn DeviceNumericCapabilityDigest::not_equal(Self, Self) -> Bool
+pub fn DeviceNumericCapabilityDigest::to_repr(Self) -> @debug.Repr
 
 pub(all) enum DeviceNumericCapabilityRule {
   InvalidObservedCapability
   UnsupportedArchitecture
   MissingBf16BoundarySupport
 } derive(Eq, @debug.Debug)
+pub fn DeviceNumericCapabilityRule::equal(Self, Self) -> Bool
+pub fn DeviceNumericCapabilityRule::not_equal(Self, Self) -> Bool
+pub fn DeviceNumericCapabilityRule::to_repr(Self) -> @debug.Repr
 
 pub struct DeviceNumericCapabilityVersion {
   // private fields
 } derive(Eq, @debug.Debug)
 pub fn DeviceNumericCapabilityVersion::as_int(Self) -> Int
+pub fn DeviceNumericCapabilityVersion::equal(Self, Self) -> Bool
+pub fn DeviceNumericCapabilityVersion::not_equal(Self, Self) -> Bool
+pub fn DeviceNumericCapabilityVersion::to_repr(Self) -> @debug.Repr
 pub fn DeviceNumericCapabilityVersion::v1() -> Self
 
 pub(all) enum DeviceNumericFeature {
   FiniteFp8E4M3W8A8F32AccumulateBf16OutputV1
   SymmetricI8WeightOnlyPerOutputChannelF32ScaleF32AccumulateBf16OutputV1
 } derive(Eq, @debug.Debug)
+pub fn DeviceNumericFeature::equal(Self, Self) -> Bool
+pub fn DeviceNumericFeature::not_equal(Self, Self) -> Bool
+pub fn DeviceNumericFeature::to_repr(Self) -> @debug.Repr
 
 pub(all) enum DeviceOperation {
   DeviceInventory
@@ -201,6 +239,9 @@ pub(all) enum DeviceOperation {
   Bf16GemmPlanClose
   Bf16GemmRun
 } derive(Eq, @debug.Debug)
+pub fn DeviceOperation::equal(Self, Self) -> Bool
+pub fn DeviceOperation::not_equal(Self, Self) -> Bool
+pub fn DeviceOperation::to_repr(Self) -> @debug.Repr
 
 pub struct Event {
   // private fields
@@ -242,12 +283,18 @@ pub(all) enum OrderedKernelExecutionMode {
   OrderedKernelEager
   OrderedKernelCaptured
 } derive(Eq, @debug.Debug)
+pub fn OrderedKernelExecutionMode::equal(Self, Self) -> Bool
+pub fn OrderedKernelExecutionMode::not_equal(Self, Self) -> Bool
+pub fn OrderedKernelExecutionMode::to_repr(Self) -> @debug.Repr
 
 pub(all) enum OrderedKernelExecutionPolicy {
   OrderedKernelEagerOnly
   OrderedKernelCaptureRequired
   OrderedKernelCaptureWithEagerFallback
 } derive(Eq, @debug.Debug)
+pub fn OrderedKernelExecutionPolicy::equal(Self, Self) -> Bool
+pub fn OrderedKernelExecutionPolicy::not_equal(Self, Self) -> Bool
+pub fn OrderedKernelExecutionPolicy::to_repr(Self) -> @debug.Repr
 
 pub struct OrderedKernelExecutor {
   // private fields
@@ -272,6 +319,9 @@ pub(all) enum ProbeResult {
   Available(driver_version~ : Int, devices~ : ReadOnlyArray[DeviceInfo])
   Unavailable(UnavailableReason)
 } derive(Eq, @debug.Debug)
+pub fn ProbeResult::equal(Self, Self) -> Bool
+pub fn ProbeResult::not_equal(Self, Self) -> Bool
+pub fn ProbeResult::to_repr(Self) -> @debug.Repr
 
 pub struct Stream {
   // private fields
@@ -287,6 +337,9 @@ pub(all) enum UnavailableReason {
   NoDevices
   InventoryFailed
 } derive(Eq, @debug.Debug)
+pub fn UnavailableReason::equal(Self, Self) -> Bool
+pub fn UnavailableReason::not_equal(Self, Self) -> Bool
+pub fn UnavailableReason::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

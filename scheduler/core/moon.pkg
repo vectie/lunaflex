@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/debug",
   "vectie/lunaflex/config/runtime_resolved",
   "vectie/lunaflex/contracts/inference",
   "vectie/lunaflex/engine/worker_protocol",

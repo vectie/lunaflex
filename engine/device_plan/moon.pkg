@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/debug",
   "vectie/lunaflex/kernels/catalog",
   "vectie/lunaflex/model/device_materialize",
   "vectie/lunaflex/model/numeric_contract",

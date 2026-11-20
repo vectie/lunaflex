@@ -15,6 +15,9 @@ pub(all) suberror ReferenceSmokeError {
   UnexpectedGeneratedCount(expected~ : Int, actual~ : Int)
   UnexpectedGeneratedToken(position~ : Int, expected~ : Int, actual~ : Int)
 } derive(Eq, @debug.Debug)
+pub fn ReferenceSmokeError::equal(Self, Self) -> Bool
+pub fn ReferenceSmokeError::not_equal(Self, Self) -> Bool
+pub fn ReferenceSmokeError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
 pub struct ReferenceSmokeReport {
@@ -24,10 +27,13 @@ pub struct ReferenceSmokeReport {
   generated_tokens : ReadOnlyArray[Int]
 } derive(Eq, @debug.Debug)
 pub fn ReferenceSmokeReport::core_version(Self) -> String
+pub fn ReferenceSmokeReport::equal(Self, Self) -> Bool
 pub fn ReferenceSmokeReport::generated_tokens(Self) -> ReadOnlyArray[Int]
 pub fn ReferenceSmokeReport::input_tokens(Self) -> Int
+pub fn ReferenceSmokeReport::not_equal(Self, Self) -> Bool
 pub fn ReferenceSmokeReport::operation_count(Self) -> Int
 pub fn ReferenceSmokeReport::summary(Self) -> String
+pub fn ReferenceSmokeReport::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 
