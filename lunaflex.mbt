@@ -1,5 +1,6 @@
 ///|
 /// The deliberately narrow capability envelope of the LunaFlex core.
+#derive(Debug, Eq)
 pub(all) enum CoreCapability {
   DenseBf16
   SingleCudaDevice
@@ -7,7 +8,7 @@ pub(all) enum CoreCapability {
   PagedKvMetadata
   PrefixReuse
   AotExecution
-} derive(Debug, Eq)
+}
 
 ///|
 /// Stable semantic version of the extracted core contract.

@@ -1,26 +1,29 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum KernelArtifactLimit {
   ModuleCount
   EntryPointCount
   ModuleBytes
   TotalModuleBytes
   FunctionSymbolBytes
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum FunctionSymbolRule {
   Empty
   TooLong
   NonAscii
   InvalidInitial
   InvalidContinuation
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) suberror KernelArtifactError {
   CatalogVersionMismatch(
     expected~ : @catalog.CatalogVersion,
-    actual~ : @catalog.CatalogVersion
+    actual~ : @catalog.CatalogVersion,
   )
   InvalidLimit(KernelArtifactLimit)
   ModuleCountExceeded(maximum~ : Int32)
@@ -31,7 +34,7 @@ pub(all) suberror KernelArtifactError {
   TotalModuleBytesExceeded(maximum~ : Int64)
   InvalidFunctionSymbol(
     entry_point~ : @catalog.AotKernelEntryPoint,
-    rule~ : FunctionSymbolRule
+    rule~ : FunctionSymbolRule,
   )
   DigestMismatch(@catalog.AotArtifactDigest)
   DuplicateModule(@catalog.AotArtifactDigest)
@@ -40,4 +43,4 @@ pub(all) suberror KernelArtifactError {
   DuplicateEntryPoint(@catalog.AotKernelEntryPoint)
   MissingEntryPoint(@catalog.AotKernelEntryPoint)
   UnreferencedEntryPoint(@catalog.AotKernelEntryPoint)
-} derive(Debug, Eq)
+}

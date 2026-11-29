@@ -6,17 +6,18 @@ import {
 }
 
 // Values
-pub fn core_abi_version() -> Int
+pub fn core_abi_version() -> Int32
 
 pub fn core_capabilities() -> ReadOnlyArray[CoreCapability]
 
 pub fn core_version() -> String
 
-pub fn is_core_compatible(Int, ArrayView[CoreCapability]) -> Bool
+pub fn is_core_compatible(Int32, ArrayView[CoreCapability]) -> Bool
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum CoreCapability {
   DenseBf16
   SingleCudaDevice
@@ -24,7 +25,7 @@ pub(all) enum CoreCapability {
   PagedKvMetadata
   PrefixReuse
   AotExecution
-} derive(Eq, @debug.Debug)
+}
 pub fn CoreCapability::equal(Self, Self) -> Bool
 pub fn CoreCapability::not_equal(Self, Self) -> Bool
 pub fn CoreCapability::to_repr(Self) -> @debug.Repr

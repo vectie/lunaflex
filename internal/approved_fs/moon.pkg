@@ -18,10 +18,12 @@ options(
     "identity.c",
     "inheritance.c",
   ],
-  "stub-cc-flags": "-std=c11 -Wall -Wextra -Werror",
+  link: { "native": { "stub-cc-flags": "-std=c11 -Wall -Wextra -Werror" } },
   targets: {
     "api.mbt": [ "native" ],
     "ffi.mbt": [ "native" ],
     "native_wbtest.mbt": [ "native" ],
   },
 )
+
+pkgtype(kind: "foreign_library")

@@ -1,6 +1,7 @@
 ///|
 /// Architecture-neutral semantic operation vocabulary needed by dense Llama
 /// v1. Concrete kernel and device selection happen after plan construction.
+#derive(Debug, Eq)
 pub(all) enum OperationKind {
   Embedding
   RmsNorm
@@ -11,10 +12,11 @@ pub(all) enum OperationKind {
   ResidualAdd
   GatedMlp
   LanguageModelHead
-} derive(Debug, Eq)
+}
 
 ///|
 /// One immutable node in an ordered semantic model plan.
+#derive(Debug, Eq)
 pub struct PlanOperation {
   priv id : OperationId
   priv kind : OperationKind
@@ -26,7 +28,7 @@ pub struct PlanOperation {
   priv kv_layer : KvLayerId?
   priv runtime_inputs : ReadOnlyArray[OperationRuntimeInput]
   priv persistent_state : PersistentStateAccess
-} derive(Debug, Eq)
+}
 
 ///|
 fn new_operation(

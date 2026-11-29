@@ -11,6 +11,9 @@ fn checksum(bytes : BytesView) -> TensorChecksum {
 /// malformed envelope or range set. Validation failures are returned as a
 /// typed `Err`; visitor errors propagate unchanged, so a final-destination
 /// implementation retains its own typed failure vocabulary.
+// Validation failures are ordinary data; visitor errors propagate through the
+// independent polymorphic error channel. Both public contracts are retained.
+#warnings("-result_error_return")
 pub fn visit(
   bindings : @llama_weights.LlamaWeightBindings,
   file : BytesView,

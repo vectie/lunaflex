@@ -3,44 +3,49 @@
 ///
 /// The shape is defensively copied. This type represents decoded metadata, not
 /// tensor bytes, and intentionally performs no JSON parsing or materialization.
+#derive(Debug, Eq)
 pub struct RawTensorMetadata {
   name : String
   dtype : String
   shape : ReadOnlyArray[Int64]
   data_start : Int64
   data_end : Int64
-} derive(Debug, Eq)
+}
 
 ///|
 /// Dtypes safe to expose to the v1 BF16 materializer.
+#derive(Debug, Eq)
 pub(all) enum TensorDType {
   BFloat16
-} derive(Debug, Eq)
+}
 
 ///|
 /// Validated tensor metadata with a payload-relative half-open byte range.
+#derive(Debug, Eq)
 pub struct TensorByteRange {
   start : Int64
   end : Int64
-} derive(Debug, Eq)
+}
 
 ///|
 /// Validated tensor metadata with a payload-relative half-open byte range.
+#derive(Debug, Eq)
 pub struct TensorMetadata {
   name : String
   dtype : TensorDType
   shape : ReadOnlyArray[Int64]
   byte_range : TensorByteRange
-} derive(Debug, Eq)
+}
 
 ///|
 /// Validated immutable safetensors header metadata.
+#derive(Debug, Eq)
 pub struct SafetensorsMetadata {
   tensors : ReadOnlyArray[TensorMetadata]
   encoded_header_bytes : Int32
   payload_bytes : Int64
   materialized_tensor_bytes : Int64
-} derive(Debug, Eq)
+}
 
 ///|
 /// Creates one decoded tensor entry while defensively copying its shape.

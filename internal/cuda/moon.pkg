@@ -31,5 +31,7 @@ options(
     "transfer_probe.c",
     "transfers.c",
   ],
-  "stub-cc-flags": "-std=c11 -Wall -Wextra -Werror",
+  link: { "native": { "stub-cc-flags": "-std=c11 -Wall -Wextra -Werror" } },
 )
+
+pkgtype(kind: "foreign_library")

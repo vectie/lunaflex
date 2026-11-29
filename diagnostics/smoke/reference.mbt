@@ -1,11 +1,12 @@
 ///|
 /// Result of executing the deterministic tiny-Llama acceptance path.
+#derive(Debug, Eq)
 pub struct ReferenceSmokeReport {
   core_version : String
   operation_count : Int32
   input_tokens : Int32
   generated_tokens : ReadOnlyArray[Int32]
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn ReferenceSmokeReport::core_version(
@@ -39,6 +40,7 @@ pub fn ReferenceSmokeReport::summary(self : ReferenceSmokeReport) -> String {
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) suberror ReferenceSmokeError {
   UnexpectedOperationCount(expected~ : Int32, actual~ : Int32)
   UnexpectedSelection(expected~ : Int32, actual~ : Int32)
@@ -46,9 +48,9 @@ pub(all) suberror ReferenceSmokeError {
   UnexpectedGeneratedToken(
     position~ : Int32,
     expected~ : Int32,
-    actual~ : Int32
+    actual~ : Int32,
   )
-} derive(Debug, Eq)
+}
 
 ///|
 fn tiny_model() -> @spec.LlamaModelMetadata raise {

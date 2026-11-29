@@ -6,15 +6,16 @@ import {
 }
 
 // Values
-pub fn reject_duplicate_object_keys(StringView, max_depth~ : Int) -> Unit raise JsonGuardError
+pub fn reject_duplicate_object_keys(StringView, max_depth~ : Int32) -> Unit raise JsonGuardError
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror JsonGuardError {
   InvalidDepthLimit
-  DepthLimitExceeded(limit~ : Int)
-  DuplicateObjectKey(depth~ : Int, index~ : Int)
+  DepthLimitExceeded(limit~ : Int32)
+  DuplicateObjectKey(depth~ : Int32, index~ : Int32)
   MalformedStructure
-} derive(Eq, @debug.Debug)
+}
 pub fn JsonGuardError::equal(Self, Self) -> Bool
 pub fn JsonGuardError::not_equal(Self, Self) -> Bool
 pub fn JsonGuardError::to_repr(Self) -> @debug.Repr

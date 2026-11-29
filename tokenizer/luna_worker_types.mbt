@@ -35,10 +35,11 @@ const LUNA_WORKER_SENTENCEPIECE_SCALAR : Int32 = 9
 const LUNA_REMOVED_NODE : Int32 = -2
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum LunaTokenizerProgress {
   LunaTokenizerPending
   LunaTokenizerReady
-} derive(Debug, Eq)
+}
 
 ///|
 /// Allocation-free scalar read of one ready Luna tokenizer result token.

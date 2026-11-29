@@ -7,9 +7,10 @@ const ABSOLUTE_MAX_JSON_DEPTH : Int32 = 64
 ///|
 /// Independently supplied canonical lowercase SHA-256 identity for one model
 /// configuration file.
+#derive(Debug, Eq)
 pub struct ModelConfigDigest {
   priv hex : String
-} derive(Debug, Eq)
+}
 
 ///|
 /// Exact startup allocation and parser ceilings for one model configuration.

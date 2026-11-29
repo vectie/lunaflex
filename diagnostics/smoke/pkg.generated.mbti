@@ -9,29 +9,31 @@ import {
 pub fn run_reference_smoke() -> ReferenceSmokeReport raise
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror ReferenceSmokeError {
-  UnexpectedOperationCount(expected~ : Int, actual~ : Int)
-  UnexpectedSelection(expected~ : Int, actual~ : Int)
-  UnexpectedGeneratedCount(expected~ : Int, actual~ : Int)
-  UnexpectedGeneratedToken(position~ : Int, expected~ : Int, actual~ : Int)
-} derive(Eq, @debug.Debug)
+  UnexpectedOperationCount(expected~ : Int32, actual~ : Int32)
+  UnexpectedSelection(expected~ : Int32, actual~ : Int32)
+  UnexpectedGeneratedCount(expected~ : Int32, actual~ : Int32)
+  UnexpectedGeneratedToken(position~ : Int32, expected~ : Int32, actual~ : Int32)
+}
 pub fn ReferenceSmokeError::equal(Self, Self) -> Bool
 pub fn ReferenceSmokeError::not_equal(Self, Self) -> Bool
 pub fn ReferenceSmokeError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct ReferenceSmokeReport {
   core_version : String
-  operation_count : Int
-  input_tokens : Int
-  generated_tokens : ReadOnlyArray[Int]
-} derive(Eq, @debug.Debug)
+  operation_count : Int32
+  input_tokens : Int32
+  generated_tokens : ReadOnlyArray[Int32]
+}
 pub fn ReferenceSmokeReport::core_version(Self) -> String
 pub fn ReferenceSmokeReport::equal(Self, Self) -> Bool
-pub fn ReferenceSmokeReport::generated_tokens(Self) -> ReadOnlyArray[Int]
-pub fn ReferenceSmokeReport::input_tokens(Self) -> Int
+pub fn ReferenceSmokeReport::generated_tokens(Self) -> ReadOnlyArray[Int32]
+pub fn ReferenceSmokeReport::input_tokens(Self) -> Int32
 pub fn ReferenceSmokeReport::not_equal(Self, Self) -> Bool
-pub fn ReferenceSmokeReport::operation_count(Self) -> Int
+pub fn ReferenceSmokeReport::operation_count(Self) -> Int32
 pub fn ReferenceSmokeReport::summary(Self) -> String
 pub fn ReferenceSmokeReport::to_repr(Self) -> @debug.Repr
 
