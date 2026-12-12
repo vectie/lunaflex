@@ -1,5 +1,7 @@
 # LunaFlex
 
+[中文文档](README_CN.md) | [Product Contract](docs/PRODUCT_CONTRACT.md)
+
 LunaFlex is the extracted, MoonBit-native transformer inference core from
 LunaFlux. It keeps the deterministic model, tokenizer, scheduling, KV,
 prefix-reuse, sampling, device, static-execution, and BF16 kernel foundations
@@ -32,7 +34,9 @@ reimplemented. See [docs/PROVENANCE.md](docs/PROVENANCE.md) for the exact
 source revision and compatibility decisions.
 
 The package layout and dependency rules are documented in
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). See
+[docs/PRODUCT_CONTRACT.md](docs/PRODUCT_CONTRACT.md) for the owned boundary,
+capability matrix, and integration contract.
 
 ## Validation
 
