@@ -1,7 +1,7 @@
 # Architecture
 
-LunaFlex is a native inference library, not a serving product. Its dependency
-direction is intentionally one-way:
+LunaFlex is a native inference library with a strict one-way dependency
+direction:
 
 1. `internal/*` owns narrow native and validation primitives.
 2. `model/*`, `tokenizer/*`, `kernels/*`, and `device` admit immutable startup
@@ -27,12 +27,12 @@ fleet policy remain outside this repository.
 
 ## Consumer integration
 
-LunaFlex is consumed as a normal MoonBit module and linked into its host. The
-root package exposes a small ABI/capability contract so a host can fail its
-build or startup acceptance checks when the required core envelope changes.
-This is compile-time composition, not runtime dynamic-library loading.
+LunaFlex is consumed as a normal MoonBit module and linked directly into its
+host at compile time, without runtime dynamic-library loading. The root package
+exposes a small ABI/capability contract so a host can fail its build or startup
+acceptance checks when the required core envelope changes.
 
 Concrete model, scheduler, and device types remain owned by their focused
-LunaFlex packages. Consumers should migrate whole owning-package boundaries;
-they must not translate between duplicate LunaFlux and LunaFlex nominal types
-inside the token-step path.
+LunaFlex packages. Consumers should migrate whole owning-package boundaries and
+avoid translating between duplicate LunaFlux and LunaFlex nominal types inside
+the token-step path.

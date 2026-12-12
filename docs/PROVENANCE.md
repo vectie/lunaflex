@@ -9,18 +9,18 @@ imports moved from `vectie/lunaflux` to `vectie/lunaflex`, and private native
 symbols moved from the `lunaflux_` prefix to `lunaflex_` so the two libraries
 cannot collide in one process.
 
-Canonical byte-domain strings intentionally retain their existing `lunaflux.`
-prefix. Those strings are protocol identifiers, not package names; changing
-them would silently invalidate plan, numeric-contract, and artifact digests.
+Canonical byte-domain strings retain their existing `lunaflux.` prefix on
+purpose. Those strings identify the protocol itself. Changing them would
+silently invalidate plan, numeric-contract, and artifact digests.
 
 The extraction deliberately removed:
 
-- HTTP and OpenAI-compatible serving adapters;
-- process supervision and worker lifecycle orchestration;
-- OCI, release, qualification, and evidence pipelines;
-- NCCL and tensor-parallel execution;
-- Mistral-specific configuration support;
-- FP8 and I8 execution paths.
+- HTTP and OpenAI-compatible serving adapters
+- process supervision and worker lifecycle orchestration
+- OCI, release, qualification, and evidence pipelines
+- NCCL and tensor-parallel execution
+- Mistral-specific configuration support
+- FP8 and I8 execution paths
 
-This is a source extraction, not a rewrite. New work should preserve the narrow
-boundary instead of copying higher product layers back from LunaFlux.
+New work should preserve this narrow extraction boundary and keep higher
+product layers out of LunaFlex.
